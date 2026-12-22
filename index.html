@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jace Tan — Wedding &amp; Portrait Photographer</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a freelance wedding and portrait photographer. A full-screen hero with her name and a button leads to a three-column photo grid, a short about section and an email contact block. Warm, muted stone-and-terracotta look with a serif heading font. Also called a photographer portfolio or landing page.">
+<meta name="description" content="Jace Tan is a freelance photographer capturing weddings and portraits with warmth and honesty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ece8e1;          /* muted warm stone */
+    --ink: #2f2a26;         /* soft charcoal-brown */
+    --ink-soft: #6b635b;
+    --line: #cfc8bd;
+    --accent: #8a5a44;      /* terracotta-brown */
+    --heading: "Lora", Georgia, "Times New Roman", serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2 {
+    font-family: var(--heading);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0;
+  }
+  .hero h1 {
+    font-size: clamp(3.25rem, 10vw, 8rem);
+  }
+  .hero p {
+    font-family: var(--heading);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+    color: var(--ink-soft);
+    margin: 1.75rem 0 3rem;
+    max-width: 30ch;
+    line-height: 1.4;
+  }
+  .btn {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 1rem 2.25rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    transition: background .25s, color .25s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--bg); }
+
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  /* ---------- Portfolio ---------- */
+  .portfolio { padding: 2rem 0 clamp(6rem, 14vw, 11rem); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin: 0; padding: 0; list-style: none;
+  }
+  .grid figure { margin: 0; }
+  .frame {
+    aspect-ratio: 4 / 5;
+    background: var(--tone, #d9d2c6);
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    /* swap this block for <img> — object-fit keeps any crop tidy */
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame span {
+    font-family: var(--heading);
+    font-style: italic;
+    font-weight: 400;
+    color: rgba(47,42,38,.4);
+    font-size: 0.95rem;
+  }
+  figcaption {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+  .grid li:nth-child(1) { --tone: #d8cfc2; }
+  .grid li:nth-child(2) { --tone: #cdd0c4; }
+  .grid li:nth-child(3) { --tone: #dccdc2; }
+  .grid li:nth-child(4) { --tone: #cfcbc6; }
+  .grid li:nth-child(5) { --tone: #d6d3c4; }
+  .grid li:nth-child(6) { --tone: #d9c9c0; }
+
+  /* ---------- About ---------- */
+  .about { padding-bottom: clamp(6rem, 14vw, 11rem); }
+  .about .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+  .about p { margin: 0 0 1.25rem; max-width: 52ch; }
+  .about p:last-child { margin: 0; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    padding: clamp(5rem, 12vw, 9rem) 0;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .contact p { margin: 1.5rem auto 2.5rem; max-width: 40ch; color: var(--ink-soft); }
+  .email {
+    font-family: var(--heading);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 4.5vw, 2.75rem);
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.2em;
+    word-break: break-word;
+    transition: color .25s;
+  }
+  .email:hover { color: var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 0 var(--gutter) 3rem;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .about .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap" style="display:flex;flex-direction:column;">
+    <h1>Jace Tan</h1>
+    <p>I photograph weddings and portraits — the quiet, in-between moments most of all.</p>
+    <a class="btn" href="#contact">Say hello</a>
+  </div>
+</header>
+
+<main>
+  <section class="portfolio" aria-label="Selected work">
+    <div class="wrap">
+      <ul class="grid">
+        <li><figure>
+          <div class="frame"><img src="wedding-01.png" alt="A bride and groom embrace on a white platform by a lake, hiding their faces behind a bouquet of white flowers"></div>
+          <figcaption>Lakeside ceremony, behind the bouquet</figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="frame"><span>Photo 02</span></div>
+          <figcaption>Anna &amp; Tom, getting ready</figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="frame"><span>Photo 03</span></div>
+          <figcaption>Portrait session, golden hour</figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="frame"><span>Photo 04</span></div>
+          <figcaption>The first dance</figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="frame"><span>Photo 05</span></div>
+          <figcaption>Family portrait at home</figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="frame"><span>Photo 06</span></div>
+          <figcaption>Courtyard wedding, after the vows</figcaption>
+        </figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">A little about me</h2>
+      <div>
+        <p>I'm a freelance photographer who would rather be a calm presence in the corner than a director in the middle. I shoot weddings and portraits, and I care most about the things that happen when people forget the camera is there.</p>
+        <p>I work with a small number of couples and families each season, so every story gets my full attention — from the first conversation to the final gallery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Let's talk</h2>
+      <p>Tell me about your day, your dates, and what matters most. I read every message myself.</p>
+      <a class="email" href="mailto:jacetan@pfg.com">jacetan@pfg.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Jace Tan</footer>
+
+</body>
+</html>
